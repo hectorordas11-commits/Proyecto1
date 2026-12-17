@@ -23,7 +23,7 @@ sudo mount -o ro,noload /dev/loop0p1 /mnt/datos
 cat /mnt/datos/prueba.txt
 ```
 
-![Transferencia por SCP y comprobación en WSL](capturas/01-transferencia-scp.webp)
+![Transferencia por SCP y comprobación en WSL](Captura%20de%20pantalla%202026-12-17%20112628.png)
 
 ## 3. Transferencia directa mediante dd y SSH
 
@@ -41,7 +41,7 @@ sudo dd if=/dev/sdb bs=4M status=progress | ssh -p 2222 hectorordas@localhost "c
 
 El comando lee el disco completo y transmite sus bytes por SSH para crear `disco.img` en WSL. El resultado muestra 1.073.741.824 bytes copiados en aproximadamente 51,6 segundos.
 
-![Transferencia del disco mediante dd y SSH desde Kali](capturas/02-transferencia-dd-ssh.webp)
+![Transferencia del disco mediante dd y SSH desde Kali](Captura%20de%20pantalla%202026-12-17%20115216.png)
 
 ## 4. Comprobación en WSL
 
@@ -54,7 +54,7 @@ findmnt /mnt/datos
 cat /mnt/datos/prueba.txt
 ```
 
-![Registro SSH y comprobación del montaje en WSL](capturas/03-verificacion-wsl.webp)
+![Registro SSH y comprobación del montaje en WSL](Captura%20de%20pantalla%202026-12-17%20113814.png)
 
 En la última captura aparecen dos dispositivos loop. El punto de montaje mostrado es `/dev/loop0p1`. Para comprobar inequívocamente su asociación con la imagen más reciente se puede ejecutar `sudo losetup -j ~/disco.img` y contrastar el resultado con `findmnt /mnt/datos`.
 
